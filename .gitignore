@@ -1,0 +1,11 @@
+# the repositories which Initialize-Workspace clones, every folder in the root except .vscode and .github
+/*/
+!/.vscode/
+!/.github/
+
+# copies of code-validation files, written by Initialize-Workspace
+/bicepconfig.json
+/.vscode/PSScriptAnalyzerSettings.psd1
+
+# your own extra repositories, see README.md
+/.vscode/repositories.local.json

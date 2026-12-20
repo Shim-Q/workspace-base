@@ -1,0 +1,65 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Validate current file",
+      "detail": "Runs the code validation for the file which is open",
+      "type": "process",
+      "command": "pwsh",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "Import-Module -Name '${workspaceFolder}/.vscode/workspace_tools/WorkspaceTools.psm1'; Invoke-WorkspaceValidation -Path '${file}'"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Validate repository of current file",
+      "detail": "Runs the code validation for the whole repository of the file which is open",
+      "type": "process",
+      "command": "pwsh",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "Import-Module -Name '${workspaceFolder}/.vscode/workspace_tools/WorkspaceTools.psm1'; Invoke-WorkspaceValidation -Path '${fileDirname}'"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Initialize workspace",
+      "detail": "Clones missing repositories, restores the validation files and builds the modules when needed",
+      "type": "process",
+      "command": "pwsh",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "Import-Module -Name '${workspaceFolder}/.vscode/workspace_tools/WorkspaceTools.psm1'; Initialize-Workspace"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Show workspace status",
+      "detail": "Fetches every repository and shows its branch, changes and commits to push or pull",
+      "type": "process",
+      "command": "pwsh",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "Import-Module -Name '${workspaceFolder}/.vscode/workspace_tools/WorkspaceTools.psm1'; Get-WorkspaceStatus -Fetch"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Build all modules",
+      "detail": "Builds all modules of pwsh-modules",
+      "type": "process",
+      "command": "pwsh",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "Import-Module -Name '${workspaceFolder}/.vscode/workspace_tools/WorkspaceTools.psm1'; Build-LocalModule"
+      ],
+      "problemMatcher": []
+    }
+  ]
+}

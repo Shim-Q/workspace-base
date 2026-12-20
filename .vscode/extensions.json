@@ -1,0 +1,10 @@
+{
+  "recommendations": [
+    "ms-vscode.powershell",
+    "ms-azuretools.vscode-bicep",
+    "ms-azure-devops.azure-pipelines",
+    "redhat.vscode-yaml",
+    "TylerLeonhardt.vscode-inline-values-powershell",
+    "jgclark.vscode-todo-highlight"
+  ]
+}

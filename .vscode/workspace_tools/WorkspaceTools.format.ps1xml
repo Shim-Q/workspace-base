@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- shows the output of Get-WorkspaceStatus as a table -->
+<Configuration>
+  <ViewDefinitions>
+    <View>
+      <Name>WorkspaceRepositoryStatus</Name>
+      <ViewSelectedBy>
+        <TypeName>WorkspaceRepositoryStatus</TypeName>
+      </ViewSelectedBy>
+      <TableControl>
+        <AutoSize />
+        <TableHeaders>
+          <TableColumnHeader><Label>Name</Label></TableColumnHeader>
+          <TableColumnHeader><Label>Branch</Label></TableColumnHeader>
+          <TableColumnHeader><Label>Ref</Label></TableColumnHeader>
+          <TableColumnHeader><Label>Changes</Label></TableColumnHeader>
+          <TableColumnHeader><Label>Ahead</Label></TableColumnHeader>
+          <TableColumnHeader><Label>Behind</Label></TableColumnHeader>
+          <TableColumnHeader><Label>Note</Label></TableColumnHeader>
+        </TableHeaders>
+        <TableRowEntries>
+          <TableRowEntry>
+            <TableColumnItems>
+              <TableColumnItem><PropertyName>Name</PropertyName></TableColumnItem>
+              <TableColumnItem><PropertyName>Branch</PropertyName></TableColumnItem>
+              <TableColumnItem><PropertyName>Ref</PropertyName></TableColumnItem>
+              <TableColumnItem><PropertyName>Changes</PropertyName></TableColumnItem>
+              <TableColumnItem><PropertyName>Ahead</PropertyName></TableColumnItem>
+              <TableColumnItem><PropertyName>Behind</PropertyName></TableColumnItem>
+              <TableColumnItem><PropertyName>Note</PropertyName></TableColumnItem>
+            </TableColumnItems>
+          </TableRowEntry>
+        </TableRowEntries>
+      </TableControl>
+    </View>
+  </ViewDefinitions>
+</Configuration>

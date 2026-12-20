@@ -1,0 +1,6 @@
+{
+  "repositories": [
+    "https://github.com/shim-q/pwsh-modules.git",
+    "https://github.com/shim-q/code-validation.git"
+  ]
+}
