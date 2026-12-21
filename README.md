@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Shim-Q/.github/main/profile/logo-dark.svg">
+  <img alt="Shim-Q" src="https://raw.githubusercontent.com/Shim-Q/.github/main/profile/logo-light.svg" width="200">
+</picture>
+
 # Workspace
 
 One folder with all the repositories of the team, set up the same way for every developer. After the first setup you have:
@@ -5,6 +10,28 @@ One folder with all the repositories of the team, set up the same way for every 
 - every repository from the list in `.vscode/repositories.json`, cloned next to each other in this folder;
 - the shared PowerShell modules of `pwsh-modules`, built and ready to load by name;
 - VS Code with the same editor settings, extensions and code validation as the rest of the team.
+
+## Adopt in your organization
+
+This repository, code-validation and pwsh-modules are a starting point. You copy all three to your own organization once and
+maintain them there; nobody commits to the originals. One person does this for the team. Everybody else starts at
+"What you need".
+
+1. Copy the three repositories to your organization, with the same names:
+   - on GitHub: open each repository and use **Use this template** > **Create a new repository**;
+   - on Azure DevOps: Repos > **Import repository**, with the https address of each repository on GitHub.
+2. In your copy of this repository, put the addresses of your own copies in `.vscode/repositories.json`. Keep the `ref` of
+   code-validation when you tag your own versions of it, or remove it to use the default branch. Leave pwsh-modules without a
+   `ref`: the team adds its modules there, so it has to stay on a branch.
+3. Fill in `.vscode/module_defaults.json` with the author, company and copyright of your team. `New-LocalModule` stops with an
+   error as long as these are placeholders.
+4. Set up the validation of pull requests:
+   - on GitHub: in the `.github/workflows/code-validation.yml` of your copies of this repository and pwsh-modules, replace
+     `Shim-Q` with your organization. Then make the check `validate / validate` (and `validate` in code-validation) required
+     in the branch protection of `main`. See "Use it on GitHub" in the README.md of code-validation.
+   - on Azure DevOps: the `.github` folders are not used and can be removed. Set up the pipeline of code-validation as pull
+     request gate, see "Use it as pull request gate in Azure DevOps" in the README.md of code-validation.
+5. Commit these changes in your copies, then follow "First time setup" below.
 
 ## What you need
 
