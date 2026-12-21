@@ -182,3 +182,6 @@ The workspace tools follow the same guidelines as the other repositories. Valida
 ```powershell
 Invoke-WorkspaceValidation -Path ./.vscode/workspace_tools
 ```
+
+A pull request to `main` on GitHub runs the same validation of the workspace tools, with `.github/workflows/code-validation.yml`.
+It calls the shared workflow of code-validation; see "Use it on GitHub" in its README.md.
