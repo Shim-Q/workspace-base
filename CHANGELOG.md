@@ -11,6 +11,12 @@ Versions follow semantic versioning:
 
 ## Unreleased
 
+## 1.0.1 - 2026-12-21
+
+- The README shows the Shim-Q logo.
+- code-validation is pinned to v1.0.1.
+- The README explains how to adopt the three repositories in your own organization.
+
 ## 1.0.0 - 2026-12-21
 
 - First version.
