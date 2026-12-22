@@ -12,6 +12,7 @@ Versions follow semantic versioning:
 ## Unreleased
 
 - The README explains that 'Protect access to repositories in YAML pipelines' in the organization settings wins over the project.
+- VS Code shows every repository in the workspace folder in Source Control, also when your own settings turn that off.
 
 ## 1.0.1 - 2026-12-21
 
