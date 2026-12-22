@@ -30,7 +30,9 @@ maintain them there; nobody commits to the originals. One person does this for t
      `Shim-Q` with your organization. Then make the check `validate / validate` (and `validate` in code-validation) required
      in the branch protection of `main`. See "Use it on GitHub" in the README.md of code-validation.
    - on Azure DevOps: the `.github` folders are not used and can be removed. Set up the pipeline of code-validation as pull
-     request gate, see "Use it as pull request gate in Azure DevOps" in the README.md of code-validation.
+     request gate, see "Use it as pull request gate in Azure DevOps" in the README.md of code-validation. Check 'Protect access
+     to repositories in YAML pipelines' in the organization settings as well as in the project settings: when it is on in the
+     organization, that wins over the project.
 5. Commit these changes in your copies, then follow "First time setup" below.
 
 ## What you need

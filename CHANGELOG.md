@@ -11,6 +11,8 @@ Versions follow semantic versioning:
 
 ## Unreleased
 
+- The README explains that 'Protect access to repositories in YAML pipelines' in the organization settings wins over the project.
+
 ## 1.0.1 - 2026-12-21
 
 - The README shows the Shim-Q logo.
