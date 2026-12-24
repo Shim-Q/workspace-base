@@ -19,6 +19,8 @@
   "files.insertFinalNewline": true,
   "files.trimFinalNewlines": true,
   "files.trimTrailingWhitespace": true,
+  "git.autoRepositoryDetection": true,
+  "git.repositoryScanMaxDepth": 1,
   "json.schemaDownload.trustedDomains": {
     "https://json-schema.org/": true,
     "https://schema.management.azure.com": true
