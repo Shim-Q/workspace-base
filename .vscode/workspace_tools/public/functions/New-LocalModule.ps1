@@ -21,11 +21,19 @@
   .PARAMETER Description
     A short description of the module
 
+  .PARAMETER FunctionPrefix
+    The prefix for the noun of every function in the module, in PascalCase like 'Xyz' for 'Get-XyzReport'. It prevents that a
+    function has the same name as a function of another module. The prefix is saved in the module information and checked by
+    the code validation.
+
   .PARAMETER Name
     The name of the module, in PascalCase like 'StorageTools'
 
   .EXAMPLE
     New-LocalModule -Name 'StorageTools' -Description 'Functions to manage storage accounts'
+
+  .EXAMPLE
+    New-LocalModule -Name 'StorageTools' -Description 'Functions to manage storage accounts' -FunctionPrefix 'Xyz'
 #>
 function New-LocalModule {
   [CmdletBinding(SupportsShouldProcess)]
@@ -34,6 +42,10 @@ function New-LocalModule {
     [Parameter(Mandatory)]
     [ValidateNotNullOrEmpty()]
     [System.String] $Description,
+
+    [Parameter()]
+    [ValidatePattern('^([A-Z][a-z0-9]+)+$', ErrorMessage = '[{0}] is not a PascalCase prefix, like Xyz', Options = 'None')]
+    [System.String] $FunctionPrefix,
 
     [Parameter(Mandatory)]
     [ValidatePattern('^([A-Z][a-z0-9]+)+$', ErrorMessage = '[{0}] is not a PascalCase name, like StorageTools')]
@@ -99,6 +111,10 @@ function New-LocalModule {
       copyright    = $defaults['copyright']
       description  = $Description
       releaseNotes = @('Initial release')
+    }
+
+    if ($FunctionPrefix) {
+      $moduleInfo['functionPrefix'] = $FunctionPrefix
     }
 
     $moduleInfo | ConvertTo-Json | Set-Content -Path (Join-Path -Path $modulePath -ChildPath "$($Name).json") -Encoding 'utf8NoBOM'

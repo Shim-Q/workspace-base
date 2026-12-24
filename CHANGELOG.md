@@ -11,6 +11,8 @@ Versions follow semantic versioning:
 
 ## Unreleased
 
+- `New-LocalModule` has an optional `FunctionPrefix` parameter, which sets the `functionPrefix` of the new module.
+
 ## 1.0.0 - 2026-12-24
 
 - First version, under the Apache-2.0 license. Copies taken before this release stay under MIT.
