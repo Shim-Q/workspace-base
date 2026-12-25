@@ -132,6 +132,16 @@ StorageTools/
 The author, company and copyright come from `.vscode/module_defaults.json`. Fill that file in once for the team. The rules for
 the code in a module are in `code-validation/docs/powershell.md`.
 
+A function in your module can have the same name as a function in another module, for example one of Microsoft, and PowerShell can
+then run the wrong one without a warning. Give the module a prefix to prevent this:
+
+```powershell
+New-LocalModule -Name 'StorageTools' -Description 'Functions to manage storage accounts' -FunctionPrefix 'Xyz'
+```
+
+The prefix is saved as `functionPrefix` in `StorageTools.json`. Every function in the module then starts its noun with it, like
+`Get-XyzReport`, and the code validation checks this.
+
 ## Configuration
 
 | File | Content |
