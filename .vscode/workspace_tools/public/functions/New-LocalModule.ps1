@@ -48,7 +48,7 @@ function New-LocalModule {
     [System.String] $FunctionPrefix,
 
     [Parameter(Mandatory)]
-    [ValidatePattern('^([A-Z][a-z0-9]+)+$', ErrorMessage = '[{0}] is not a PascalCase name, like StorageTools')]
+    [ValidatePattern('^([A-Z][a-z0-9]+)+$', ErrorMessage = '[{0}] is not a PascalCase name, like StorageTools', Options = 'None')]
     [System.String] $Name
   )
 
