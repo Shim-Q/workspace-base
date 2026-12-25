@@ -11,8 +11,11 @@ Versions follow semantic versioning:
 
 ## Unreleased
 
+## 1.1.0 - 2026-12-25
+
 - `New-LocalModule` has an optional `FunctionPrefix` parameter, which sets the `functionPrefix` of the new module.
 - `New-LocalModule` refuses a name which is not PascalCase, like `storagetools`. The code validation already rejected such a module.
+- New workspaces use code-validation v1.1.0, which checks the `functionPrefix` of a module.
 
 ## 1.0.0 - 2026-12-24
 

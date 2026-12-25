@@ -162,7 +162,7 @@ from the Clone button of the repository. The folder of a repository is the last 
 {
   "repositories": [
     "https://github.com/my-organization/pwsh-modules.git",
-    { "url": "https://github.com/my-organization/code-validation.git", "ref": "v1.0.0" },
+    { "url": "https://github.com/my-organization/code-validation.git", "ref": "v1.1.0" },
     "https://dev.azure.com/my-organization/My%20Project/_git/another-repository"
   ]
 }
