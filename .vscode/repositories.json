@@ -1,6 +1,6 @@
 {
   "repositories": [
     "https://github.com/shim-q/pwsh-modules.git",
-    { "url": "https://github.com/shim-q/code-validation.git", "ref": "v1.0.0" }
+    { "url": "https://github.com/shim-q/code-validation.git", "ref": "v1.1.0" }
   ]
 }
