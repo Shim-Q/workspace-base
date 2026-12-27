@@ -5,225 +5,109 @@
 
 # Workspace
 
-One folder with all the repositories of the team, set up the same way for every developer. After the first setup you have:
+One folder with all the repositories of the team, set up the same way for every developer:
 
-- every repository from the list in `.vscode/repositories.json`, cloned next to each other in this folder;
+- every repository from `.vscode/repositories.json`, cloned next to each other in this folder;
 - the shared PowerShell modules of `pwsh-modules`, built and ready to load by name;
-- VS Code with the same editor settings, extensions and code validation as the rest of the team.
+- VS Code with the same settings, extensions and code validation for everyone.
 
-## Adopt in your organization
-
-This repository, code-validation and pwsh-modules are a starting point. You copy all three to your own organization once and
-maintain them there; nobody commits to the originals. One person does this for the team. Everybody else starts at
-"What you need".
-
-1. Copy the three repositories to your organization, with the same names:
-   - on GitHub: open each repository and use **Use this template** > **Create a new repository**;
-   - on Azure DevOps: Repos > **Import repository**, with the https address of each repository on GitHub.
-2. In your copy of this repository, put the addresses of your own copies in `.vscode/repositories.json`. Keep the `ref` of
-   code-validation when you tag your own versions of it, or remove it to use the default branch. Leave pwsh-modules without a
-   `ref`: the team adds its modules there, so it has to stay on a branch.
-3. Fill in `.vscode/module_defaults.json` with the author, company and copyright of your team. `New-LocalModule` stops with an
-   error as long as these are placeholders.
-4. Set up the validation of pull requests:
-   - on GitHub: in the `.github/workflows/code-validation.yml` of your copies of this repository and pwsh-modules, replace
-     `Shim-Q` with your organization. Then make the check `validate / validate` (and `validate` in code-validation) required
-     in the branch protection of `main`. See "Use it on GitHub" in the README.md of code-validation.
-   - on Azure DevOps: the `.github` folders are not used and can be removed. Set up the pipeline of code-validation as pull
-     request gate, see "Use it as pull request gate in Azure DevOps" in the README.md of code-validation. Check 'Protect access
-     to repositories in YAML pipelines' in the organization settings as well as in the project settings: when it is on in the
-     organization, that wins over the project.
-5. Commit these changes in your copies, then follow "First time setup" below.
-
-## What you need
-
-Install these first. Start a new PowerShell window after installing, so the new commands are found.
-
-| Tool | Install |
-| --- | --- |
-| PowerShell 7.4 or later | `winget install -e --id Microsoft.PowerShell` |
-| Git | `winget install -e --id Git.Git` |
-| VS Code | `winget install -e --id Microsoft.VisualStudioCode` |
-| Bicep CLI | `winget install -e --id Microsoft.Bicep` |
-| Pester 6.0.0 or later | `Install-PSResource -Name Pester -Scope CurrentUser` |
-| PSScriptAnalyzer 1.24.0 or later | `Install-PSResource -Name PSScriptAnalyzer -Scope CurrentUser` |
-
-Pester, PSScriptAnalyzer and the Bicep CLI are only needed for the code validation. `Initialize-Workspace` checks all of them and
-tells you what is missing.
+Is this the first time your organization uses it? Start at [Copy to another organization](#copy-to-another-organization).
 
 ## First time setup
 
-1. Clone this repository and open PowerShell 7 (`pwsh`) in its folder.
+1. Install these tools and open a new PowerShell 7 window. The last three are only for the code validation.
 
-2. Load the workspace tools in your PowerShell profile. You only do this once per computer:
+   | Tool | Install |
+   | --- | --- |
+   | PowerShell 7.4 or later | `winget install -e --id Microsoft.PowerShell` |
+   | Git | `winget install -e --id Git.Git` |
+   | VS Code | `winget install -e --id Microsoft.VisualStudioCode` |
+   | Bicep CLI | `winget install -e --id Microsoft.Bicep` |
+   | Pester 6.0.0 or later | `Install-PSResource -Name Pester -Scope CurrentUser` |
+   | PSScriptAnalyzer 1.24.0 or later | `Install-PSResource -Name PSScriptAnalyzer -Scope CurrentUser` |
+
+2. Clone this repository and open its folder in PowerShell 7 (`pwsh`).
+3. Load the workspace commands in your PowerShell profile, once per computer. They then work in every session which starts in this folder
+   or in a folder in it:
 
    ```powershell
    ./.vscode/workspace_tools/Enable-WorkspaceProfile.ps1
    ```
 
-   From now on, every PowerShell session which starts in this folder, or in a folder in it, has the workspace commands. This
-   works in the PowerShell console and in the terminal of VS Code.
-
-3. Set up the workspace:
+4. Clone the repositories and build the modules. Git can ask you to sign in, and you fill in your name and email when git does not
+   know them yet:
 
    ```powershell
    Initialize-Workspace
    ```
 
-   This clones the repositories, asks for your name and email for git when git does not know them yet, and builds the modules.
-
-4. Open this folder in VS Code (`code .`). Install the recommended extensions when VS Code asks for it, or find them under
-   Extensions with the filter `@recommended`.
+5. Open the folder in VS Code (`code .`) and install the recommended extensions.
 
 ## Daily use
 
 | Command | What it does |
 | --- | --- |
-| `Initialize-Workspace` | Sets up the workspace or repairs it, see below |
-| `Initialize-Workspace -Rebuild` | The same, and builds all modules again |
+| `Initialize-Workspace` | Sets up the workspace or repairs it. Add `-Rebuild` to build all modules again |
 | `Get-WorkspaceStatus -Fetch` | Shows the branch, changes and commits to push or pull of every repository |
-| `Build-LocalModule` | Builds all modules of pwsh-modules |
-| `Build-LocalModule -Name 'ModuleOne', 'ModuleTwo'` | Builds only these modules |
-| `New-LocalModule -Name 'StorageTools' -Description '...'` | Creates a new, empty module in pwsh-modules |
-| `Invoke-WorkspaceValidation -Path <file>` | Validates one file against the coding guidelines |
-| `Invoke-WorkspaceValidation -Path <folder>` | Validates the whole repository of that folder |
+| `Build-LocalModule` | Builds all modules. Add `-Name <module>` for one |
+| `New-LocalModule` | Creates a new, empty module in `pwsh-modules`. Add `-FunctionPrefix <prefix>` to prevent functions with the same name as in another module |
+| `Invoke-WorkspaceValidation -Path <file or folder>` | Validates a file, or the whole repository of a folder |
 
-Every command has help, for example `Get-Help Initialize-Workspace -Full`.
+Every command has help, like `Get-Help Initialize-Workspace -Full`. In VS Code, the most used ones are under Terminal > Run Task.
 
-After a change in the source of a module, build it again with `Build-LocalModule -Name <module>`. The built modules are in
-`pwsh-modules/modules`, which is in the module path of every session in this workspace, so `Import-Module -Name <module>` finds
-them. Open a new terminal when a module was already loaded, because PowerShell does not load a module again by itself.
-
-### In VS Code
-
-Under Terminal > Run Task:
-
-- **Validate current file**: validates the file which is open.
-- **Validate repository of current file**: validates the whole repository of the file which is open.
-- **Initialize workspace**, **Show workspace status** and **Build all modules**: the same as the commands above.
-
-While you type, VS Code already shows the findings of the PowerShell rules of code-validation. Run `Initialize-Workspace` once
-first, because it writes the settings VS Code needs for that.
+After a change in a module, build it and open a new terminal. PowerShell does not load a module again by itself.
 
 ## When something is broken
 
-Run `Initialize-Workspace` again. It is safe to run as often as you like, every step only does something when it is needed:
+Run `Initialize-Workspace` again. It clones a missing repository, writes the settings from `code-validation` again and builds the modules when that is
+needed. It never pulls, resets or deletes anything in a repository, so your work is safe.
 
-- A missing repository, for example a deleted `code-validation` folder, is cloned again.
-- `bicepconfig.json` and `.vscode/PSScriptAnalyzerSettings.psd1` are written again from code-validation.
-- The modules are built again when the last full build failed or the build output is gone.
-
-It never pulls, resets or deletes anything in a repository, so your work is safe. A repository folder which is not a git
-repository, or which comes from another address, gets a warning; move or remove that folder yourself and run it again.
-
-## The new module
-
-`New-LocalModule` creates the source of a module in `pwsh-modules/src/modules_raw`, in the layout the build and the code
-validation expect:
-
-```text
-StorageTools/
-  StorageTools.json     version, author, company, copyright and description
-  Public/Functions/     the functions a user of the module calls, one function per file
-  Private/Functions/    internal functions
-  Private/Classes/      classes and enums
-```
-
-The author, company and copyright come from `.vscode/module_defaults.json`. Fill that file in once for the team. The rules for
-the code in a module are in `code-validation/docs/powershell.md`.
-
-A function in your module can have the same name as a function in another module, for example one of Microsoft, and PowerShell can
-then run the wrong one without a warning. Give the module a prefix to prevent this:
-
-```powershell
-New-LocalModule -Name 'StorageTools' -Description 'Functions to manage storage accounts' -FunctionPrefix 'Xyz'
-```
-
-The prefix is saved as `functionPrefix` in `StorageTools.json`. Every function in the module then starts its noun with it, like
-`Get-XyzReport`, and the code validation checks this.
+A warning about a folder which is not a git repository, or has another address? Move or remove that folder yourself and run it again.
 
 ## Configuration
 
-| File | Content |
+| File in `.vscode` | Content |
 | --- | --- |
-| `.vscode/repositories.json` | The repositories to clone, shared by the team |
-| `.vscode/repositories.local.json` | Your own extra repositories, optional and not in git |
-| `.vscode/module_defaults.json` | Author, company and copyright for new modules |
-| `.vscode/settings.json` | The shared VS Code settings |
-| `.vscode/extensions.json` | The recommended VS Code extensions |
-| `.vscode/tasks.json` | The VS Code tasks |
+| `repositories.json` | The repositories to clone, for the whole team |
+| `repositories.local.json` | Your own extra repositories, in the same layout. Create it yourself, it is not in git |
+| `module_defaults.json` | The author, company and copyright for new modules |
+| `settings.json`, `extensions.json`, `tasks.json` | The shared settings, extensions and tasks of VS Code. Your own preferences go in your user settings |
 
-### The repository list
-
-`repositories.json` is a list of the https addresses to clone, from any git host, like GitHub or Azure DevOps. Copy the address
-from the Clone button of the repository. The folder of a repository is the last part of its address without `.git`.
+The repository list has the https address of each repository, from any git host:
 
 ```json
 {
   "repositories": [
     "https://github.com/my-organization/pwsh-modules.git",
-    { "url": "https://github.com/my-organization/code-validation.git", "ref": "v1.1.0" },
-    "https://dev.azure.com/my-organization/My%20Project/_git/another-repository"
+    { "url": "https://github.com/my-organization/code-validation.git", "ref": "v1.1.0" }
   ]
 }
 ```
 
-- An address on its own clones the default branch.
-- An address with a `ref` clones that branch or tag instead. A tag fixes the repository at that version, so everybody works with
-  the same version, for example of the code validation. Only use a tag for a repository you do not change yourself, because
-  on a tag you are not on a branch.
+- `ref` is a branch or tag. Use a tag to give everybody the same version of a repository which you do not change yourself.
+- Run `Initialize-Workspace` after a change. It does not switch a repository which is already cloned, but `Get-WorkspaceStatus` shows when it is not
+  on its `ref`.
+- `pwsh-modules` and `code-validation` must stay in the list, the workspace needs them.
 
-Run `Initialize-Workspace` after a change to clone the new repositories. A repository which is already cloned is never switched
-to another branch or tag; `Get-WorkspaceStatus` tells you when it is not on its `ref`. `pwsh-modules` and `code-validation` are
-needed by the workspace itself; leave them in the list. An address with a name between `<` and `>` is a placeholder and is
-skipped with a warning until you fill it in.
+## Good to know
 
-### Your own extra repositories
+- `Enable-WorkspaceProfile.ps1` adds a short block to your PowerShell profile (`$PROFILE.CurrentUserAllHosts`) and saves the old profile as `.backup`.
+  Starting a session never clones, builds or changes anything.
+- `bicepconfig.json` and `.vscode/PSScriptAnalyzerSettings.psd1` are copies from `code-validation` and not in git. Change the original.
+- Changed the workspace tools? Validate them with `Invoke-WorkspaceValidation -Path ./.vscode/workspace_tools`.
 
-Repositories which only you need go in `.vscode/repositories.local.json`, in the same layout as `repositories.json`. Create the
-file yourself. It is not in git, so the rest of the team does not get these repositories. `Initialize-Workspace` and
-`Get-WorkspaceStatus` read both files.
+## Copy to another organization
 
-Your own VS Code preferences go in your user settings of VS Code, not in `.vscode/settings.json`.
+One person does this once. The copies are yours to maintain, nobody commits to the originals.
 
-## How it works
-
-```text
-.vscode/
-  workspace_tools/
-    Enable-WorkspaceProfile.ps1   adds the loader to your PowerShell profile
-    WorkspaceTools.psm1           the module with the workspace commands
-    public/functions/             the commands
-    private/                      internal functions and classes
-  repositories.json
-  repositories.local.json         optional, your own extra repositories
-  module_defaults.json
-  settings.json, extensions.json, tasks.json
-<repository>/                     every cloned repository, ignored by git in this repository
-```
-
-- `Enable-WorkspaceProfile.ps1` adds a short block to your PowerShell profile (`$PROFILE.CurrentUserAllHosts`), between
-  `#region: Load workspace tools` and `#endregion: Load workspace tools`. At the start of a session it looks for
-  `.vscode/workspace_tools/WorkspaceTools.psm1` in the current folder and the folders above it, and loads it. Running the script
-  again replaces the block; a copy of your previous profile is saved as `.backup`.
-- Loading the module adds `pwsh-modules/modules` to the module path of the session. Nothing is cloned, built or changed at the
-  start of a session; only the commands do that.
-- The repositories are cloned over https with your own git credentials. Git asks you to sign in the first time, once per git host,
-  like GitHub or Azure DevOps. Git for Windows comes with Git Credential Manager, which opens the sign-in page in your browser.
-- `bicepconfig.json` and `.vscode/PSScriptAnalyzerSettings.psd1` are copies of files in code-validation and are not in git. Bicep
-  only finds `bicepconfig.json` in the folder of a file or a folder above it. The script analyzer settings get the full path of
-  the custom rules, which is different on every computer.
-
-## Changing the workspace tools
-
-The workspace tools follow the same guidelines as the other repositories. Validate them after a change:
-
-```powershell
-Invoke-WorkspaceValidation -Path ./.vscode/workspace_tools
-```
-
-A pull request to `main` on GitHub runs the same validation of the workspace tools, with `.github/workflows/code-validation.yml`.
-It calls the shared workflow of code-validation; see "Use it on GitHub" in its README.md.
+1. Copy this repository, `code-validation` and `pwsh-modules`, with the same names. On GitHub, choose **Use this template** in each repository. On
+   Azure DevOps, choose **Import repository**.
+2. Put the new addresses in `.vscode/repositories.json`. Remove the `ref` of `code-validation`, or use a tag which exists in your
+   copy. Give `pwsh-modules` no tag as `ref`, because the team changes it.
+3. Fill in `.vscode/module_defaults.json`. `New-LocalModule` stops with an error while it has placeholders.
+4. Set up the validation of pull requests, see the README of `code-validation`. On GitHub, also change the organization in
+   `.github/workflows/code-validation.yml` of this repository and `pwsh-modules`. On Azure DevOps, the `.github` folders are not used.
+5. Commit the changes and follow [First time setup](#first-time-setup).
 
 ## License
 

@@ -11,6 +11,8 @@ Versions follow semantic versioning:
 
 ## Unreleased
 
+- The README is shorter, and starts with the first time setup.
+
 ## 1.1.0 - 2026-12-25
 
 - `New-LocalModule` has an optional `FunctionPrefix` parameter, which sets the `functionPrefix` of the new module.
