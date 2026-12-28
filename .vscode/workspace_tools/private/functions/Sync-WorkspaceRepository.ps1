@@ -6,7 +6,7 @@
     Clones a repository of the workspace when it is missing
 
   .DESCRIPTION
-    Clones the repository into a folder with its name in the root of the workspace when that folder is missing or empty, at its
+    Clones the repository into its folder in the root of the workspace when that folder is missing or empty, at its
     branch or tag when the repository list gives one. An existing folder is checked: it has to be a git repository with the
     expected origin. Nothing in an existing repository is changed, also not the branch, so local work is never lost. A problem
     is reported as a warning, so the other repositories are still processed.

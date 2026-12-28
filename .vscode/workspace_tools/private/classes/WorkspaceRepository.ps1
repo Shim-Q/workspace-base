@@ -6,10 +6,10 @@ class WorkspaceRepository {
   [System.String] $Ref
   [System.Uri] $Uri
 
-  # the folder name is the last part of the address without '.git', like code-validation for .../code-validation.git
-  WorkspaceRepository([System.Uri] $Uri, [System.String] $Ref) {
+  # without a folder, the name is the last part of the address without '.git', like code-validation for .../code-validation.git
+  WorkspaceRepository([System.Uri] $Uri, [System.String] $Ref, [System.String] $Folder) {
     $this.Uri = $Uri
     $this.Ref = $Ref
-    $this.Name = [System.Uri]::UnescapeDataString($Uri.Segments[-1]).TrimEnd('/') -replace '\.git$'
+    $this.Name = $Folder ? $Folder : ([System.Uri]::UnescapeDataString($Uri.Segments[-1]).TrimEnd('/') -replace '\.git$')
   }
 }
