@@ -115,7 +115,8 @@ function Initialize-Workspace {
     $completePath = Join-Path -Path $moduleRoot -ChildPath 'modules' -AdditionalChildPath '.build_complete'
 
     if (-not (Test-Path -Path $moduleRoot -PathType Container)) {
-      Write-Warning -Message "The modules are not built, pwsh-modules is missing in [$($script:workspaceRoot)]" -WarningVariable '+initializeWarnings'
+      $message = "The modules are not built, [$($moduleRoot)] is missing. Add it to repositories.json, with 'folder' when the repository has another name than pwsh-modules"
+      Write-Warning -Message $message -WarningVariable '+initializeWarnings'
     } elseif ($Rebuild -or (-not (Test-Path -Path $completePath -PathType Leaf))) {
       Build-LocalModule
     } else {

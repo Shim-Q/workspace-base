@@ -48,7 +48,7 @@ function Sync-WorkspaceValidationFile {
   process {
     $validationRoot = Join-Path -Path $WorkspaceRoot -ChildPath 'code-validation'
     if (-not (Test-Path -Path (Join-Path -Path $validationRoot -ChildPath 'Invoke-CodeValidation.ps1') -PathType Leaf)) {
-      Write-Warning -Message "The code validation is missing in [$($validationRoot)], add code-validation to repositories.json"
+      Write-Warning -Message "The code validation is missing in [$($validationRoot)], add it to repositories.json. Use 'folder' when the repository has another name than code-validation"
       return
     }
 
