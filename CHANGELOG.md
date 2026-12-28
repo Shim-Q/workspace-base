@@ -11,6 +11,8 @@ Versions follow semantic versioning:
 
 ## Unreleased
 
+- The logo in the README is a plain Markdown image, so Azure DevOps does not show the HTML as text.
+
 ## 1.1.1 - 2026-12-28
 
 - The README is shorter, and starts with the first time setup.
