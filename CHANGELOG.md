@@ -11,7 +11,10 @@ Versions follow semantic versioning:
 
 ## Unreleased
 
+## 1.1.1 - 2026-12-28
+
 - The README is shorter, and starts with the first time setup.
+- New workspaces use code-validation v1.1.1, which has clearer messages for failed tests.
 
 ## 1.1.0 - 2026-12-25
 
