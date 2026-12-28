@@ -79,7 +79,7 @@ The repository list has the https address of each repository, from any git host:
 {
   "repositories": [
     "https://github.com/my-organization/pwsh-modules.git",
-    { "url": "https://github.com/my-organization/code-validation.git", "ref": "v1.1.0" }
+    { "url": "https://github.com/my-organization/code-validation.git", "ref": "v1.1.1" }
   ]
 }
 ```
