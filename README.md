@@ -75,16 +75,33 @@ The repository list has the https address of each repository, from any git host:
 ```json
 {
   "repositories": [
-    "https://github.com/my-organization/pwsh-modules.git",
-    { "url": "https://github.com/my-organization/code-validation.git", "ref": "v1.1.1" }
+    {
+      "url": "https://github.com/my-organization/platform-powershell-modules.git",
+      "folder": "pwsh-modules"
+    },
+    {
+      "url": "https://github.com/my-organization/platform-powershell-modules.git",
+      "ref": "dev",
+      "folder": "pwsh-modules-dev"
+    },
+    {
+      "url": "https://github.com/my-organization/code-validation.git",
+      "ref": "v1.1.1"
+    },
+    "https://github.com/my-organization/infrastructure.git"
   ]
 }
 ```
 
+- Only the address is required. An entry with nothing else can be just the address, like the last one.
 - `ref` is a branch or tag. Use a tag to give everybody the same version of a repository which you do not change yourself.
 - Run `Initialize-Workspace` after a change. It does not switch a repository which is already cloned, but `Get-WorkspaceStatus` shows when it is not
   on its `ref`.
-- `pwsh-modules` and `code-validation` must stay in the list, the workspace needs them.
+- `folder` is the name of the folder to clone into. Without it, the folder gets the name of the repository. After a change of `folder`, the
+  repository is cloned again and the old folder stays, so move or remove that one yourself.
+- The workspace needs the folders `pwsh-modules` and `code-validation`, so keep both in the list. A repository with another name needs a `folder`.
+- The same repository can be in the list twice with another `folder`, for example for two branches. Only the modules in `pwsh-modules` are built and
+  loaded, `pwsh-modules-dev` is just an extra folder.
 
 ## Good to know
 
@@ -97,13 +114,14 @@ The repository list has the https address of each repository, from any git host:
 
 One person does this once. The copies are yours to maintain, nobody commits to the originals.
 
-1. Copy this repository, `code-validation` and `pwsh-modules`, with the same names. On GitHub, choose **Use this template** in each repository. On
-   Azure DevOps, choose **Import repository**.
-2. Put the new addresses in `.vscode/repositories.json`. Remove the `ref` of `code-validation`, or use a tag which exists in your
-   copy. Give `pwsh-modules` no tag as `ref`, because the team changes it.
+1. Copy this repository, `code-validation` and `pwsh-modules`. On GitHub, choose **Use this template** in each repository. On Azure DevOps, choose
+   **Import repository**. The copies can have other names.
+2. Put the new addresses in `.vscode/repositories.json`, with a `folder` when the name is not `code-validation` or `pwsh-modules`. Remove the
+   `ref` of `code-validation`, or use a tag which exists in your copy. Give `pwsh-modules` no tag as `ref`, because the team changes it.
 3. Fill in `.vscode/module_defaults.json`. `New-LocalModule` stops with an error while it has placeholders.
 4. Set up the validation of pull requests, see the README of `code-validation`. On GitHub, also change the organization in
-   `.github/workflows/code-validation.yml` of this repository and `pwsh-modules`. On Azure DevOps, the `.github` folders are not used.
+   `.github/workflows/code-validation.yml` of this repository and `pwsh-modules`. Does your copy of `code-validation` have another name? Then change
+   the name there too, and set `code-validation-repository`. On Azure DevOps, the `.github` folders are not used.
 5. Commit the changes and follow [First time setup](#first-time-setup).
 
 ## License

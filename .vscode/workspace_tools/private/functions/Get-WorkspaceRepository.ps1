@@ -9,17 +9,24 @@
     Reads the repositories from repositories.json in the .vscode folder, and from repositories.local.json next to it when that
     file exists. repositories.json is shared by the team, repositories.local.json is only on your own computer and is not in
     git. Both files have the same layout: a list of clone addresses. An entry is the https address of the repository, or an
-    object with the address and a branch or tag to check out on the first clone:
+    object with the address, and optionally a branch or tag to check out on the first clone and the folder to clone into:
 
       {
         "repositories": [
           "https://github.com/<owner>/pwsh-modules.git",
-          { "url": "https://github.com/<owner>/code-validation.git", "ref": "v1.0.0" }
+          {
+            "url": "https://github.com/<owner>/platform-code-validation.git",
+            "ref": "v1.0.0",
+            "folder": "code-validation"
+          }
         ]
       }
 
-    The folder of a repository is the last part of its address without '.git'. An address with a placeholder (a name between
-    '<' and '>'), an address which is not https and a second repository with the same folder name are skipped with a warning.
+    Without 'folder', the folder of a repository is the last part of its address without '.git'. The same address can be in the
+    list more than once, with another folder for each.
+
+    These entries are skipped with a warning: an address with a placeholder (a name between '<' and '>'), an address which is
+    not https, a folder which is not a plain name, and a second repository with the same folder.
 
   .PARAMETER WorkspaceRoot
     The root folder of the workspace
@@ -68,13 +75,15 @@ function Get-WorkspaceRepository {
       $configuration = Get-Content -Path $filePath -Raw | ConvertFrom-Json -AsHashtable
 
       foreach ($entry in @($configuration['repositories']).Where{ $_ }) {
-        # an entry is an address, or an object with the address and a branch or tag
+        # an entry is an address, or an object with the address and optional settings
         if ($entry -is [System.Collections.IDictionary]) {
           $address = "$($entry['url'])"
           $ref = "$($entry['ref'])"
+          $folder = "$($entry['folder'])"
         } else {
           $address = "$($entry)"
           $ref = ''
+          $folder = ''
         }
 
         if ($address -match '<.*>') {
@@ -88,7 +97,13 @@ function Get-WorkspaceRepository {
           continue
         }
 
-        $repository = [WorkspaceRepository]::new($uri, $ref)
+        # a path or a name like .vscode would clone outside the workspace or into its own folders
+        if ($folder -and ($folder -notmatch '^[a-z0-9]([a-z0-9._-]*[a-z0-9_-])?$')) {
+          Write-Warning -Message "Skipped [$($address)] in [$($fileName)], the folder [$($folder)] can only have letters, digits, '-', '_' and '.', and no '.' at the start or end"
+          continue
+        }
+
+        $repository = [WorkspaceRepository]::new($uri, $ref, $folder)
         if (-not $names.Add($repository.Name)) {
           Write-Warning -Message "Skipped [$($address)] in [$($fileName)], there is already a repository with the folder [$($repository.Name)]"
           continue
