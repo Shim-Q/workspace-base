@@ -102,6 +102,8 @@ The repository list has the https address of each repository, from any git host:
 - The workspace needs the folders `pwsh-modules` and `code-validation`, so keep both in the list. A repository with another name needs a `folder`.
 - The same repository can be in the list twice with another `folder`, for example for two branches. Only the modules in `pwsh-modules` are built and
   loaded, `pwsh-modules-dev` is just an extra folder.
+- `folder` only works on your own computer. An Azure DevOps pipeline which checks out several repositories uses their repository names, unless the
+  `checkout` step has a `path`, like `path: s/code-validation`.
 
 ## Good to know
 

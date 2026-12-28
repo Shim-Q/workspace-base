@@ -11,9 +11,12 @@ Versions follow semantic versioning:
 
 ## Unreleased
 
+## 1.2.0 - 2026-12-28
+
 - The logo in the README is a plain Markdown image, so Azure DevOps does not show the HTML as text.
 - A repository in `repositories.json` can have an optional `folder`, the name of the folder to clone it into. Your copies can have
   their own names, and the same repository can be in the list twice, for example for two branches.
+- The warnings about a missing `pwsh-modules` or `code-validation` mention `folder`, for a repository which was cloned with another name.
 
 ## 1.1.1 - 2026-12-28
 
